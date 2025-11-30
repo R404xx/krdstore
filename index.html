@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EYE Fire-Store - Premium FiveM Cars</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff6b35;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .btn {
+            padding: 8px 20px;
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #0a0a0a;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23000" opacity="0.3" width="100" height="100"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            width: 100%;
+            padding: 0 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-image {
+            position: relative;
+            width: 700px;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recent-payments {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 280px;
+        }
+
+        .recent-payments h3 {
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .payment-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #1a1aff;
+            border-radius: 5px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .payment-item:hover {
+            transform: translateX(-5px);
+        }
+
+        .payment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .payment-details h4 {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .payment-details p {
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .payment-amount {
+            margin-left: auto;
+            font-weight: bold;
+            color: #4ade80;
+        }
+
+        /* Best Selling Section */
+        .best-selling {
+            padding: 100px 50px;
+            background: #0a0a0a;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #888;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .car-card {
+            background: #151515;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .car-image::after {
+            content: 'PREVIEW';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            opacity: 0.2;
+            letter-spacing: 10px;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .car-info p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .car-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .view-btn {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+            transition: opacity 0.3s;
+        }
+
+        .view-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .hero-image {
+                width: 100%;
+                height: 300px;
+            }
+
+            .recent-payments {
+                position: static;
+                transform: none;
+                margin-top: 20px;
+                width: 100%;
+            }
+
+            .best-selling {
+                padding: 50px 20px;
+            }
+
+            .cars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            🔥 <span>EYE</span> Fire-Store
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#mlo">MLO</a></li>
+            <li><a href="#scripts">Scripts</a></li>
+        </ul>
+        <div class="user-section">
+            <div class="user-info">
+                <div class="user-avatar"></div>
+                <span>Your Store Name</span>
+            </div>
+            <button class="btn">🛒 CART</button>
+            <button class="btn">👤 LOGIN</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-image">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 400'%3E%3Crect fill='%23667eea' width='800' height='400'/%3E%3Ctext x='400' y='200' font-size='48' fill='white' text-anchor='middle' opacity='0.3'%3EYOUR CAR IMAGE%3C/text%3E%3C/svg%3E" alt="Hero Car">
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Payments Sidebar -->
+        <div class="recent-payments">
+            <h3>📊 Recent Payments</h3>
+            <div class="payment-item">
+                <div class="payment-avatar"></div>
+                <div class="payment-details">
+                    <h4>RANGER</h4>
+                    <p>Bought Premium Car Pack</p>
+                </div>
+                <div class="payment-amount">$149</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-avatar"></div>
+                <div class="payment-details">
+                    <h4>BLAZER</h4>
+                    <p>Custom Request Completed</p>
+                </div>
+                <div class="payment-amount">$89</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-avatar"></div>
+                <div class="payment-details">
+                    <h4>RANGER</h4>
+                    <p>Bought Sport Cars Bundle</p>
+                </div>
+                <div class="payment-amount">$199</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-avatar"></div>
+                <div class="payment-details">
+                    <h4>BLAZER</h4>
+                    <p>Drift Pack Purchase</p>
+                </div>
+                <div class="payment-amount">$129</div>
+            </div>
+            <div class="payment-item">
+                <div class="payment-avatar"></div>
+                <div class="payment-details">
+                    <h4>RANGER</h4>
+                    <p>VIP Subscription</p>
+                </div>
+                <div class="payment-amount">$49</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Selling Section -->
+    <section class="best-selling" id="shop">
+        <div class="section-title">
+            <p>⭐ BEST SCRIPTS EYEEV ⭐</p>
+            <h2>Best Selling Scripts</h2>
+        </div>
+
+        <div class="cars-grid">
+            <div class="car-card">
+                <div class="car-image"></div>
+                <div class="car-info">
+                    <h3>Premium Car Pack</h3>
+                    <p>Lorem ipsum dolor sit amet</p>
+                    <div class="car-footer">
+                        <div class="price">$149</div>
+                        <button class="view-btn">View Details →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image"></div>
+                <div class="car-info">
+                    <h3>Sport Cars Bundle</h3>
+                    <p>Lorem ipsum dolor sit amet</p>
+                    <div class="car-footer">
+                        <div class="price">$199</div>
+                        <button class="view-btn">View Details →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <div class="car-image"></div>
+                <div class="car-info">
+                    <h3>Custom Drift Pack</h3>
+                    <p>Lorem ipsum dolor sit amet</p>
+                    <div class="car-footer">
+                        <div class="price">$129</div>
+                        <button class="view-btn">View Details →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
